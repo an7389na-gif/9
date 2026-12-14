@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/lumina-brand/index.html" },
+    { "source": "/index.html", "destination": "/lumina-brand/index.html" },
+    { "source": "/cushion", "destination": "/lumina-brand/cushion.html" },
+    { "source": "/cushion.html", "destination": "/lumina-brand/cushion.html" },
+    { "source": "/styles.css", "destination": "/lumina-brand/styles.css" },
+    { "source": "/caustics.js", "destination": "/lumina-brand/caustics.js" },
+    { "source": "/cushion3d.js", "destination": "/lumina-brand/cushion3d.js" },
+    { "source": "/assets/:path*", "destination": "/lumina-brand/assets/:path*" }
+  ]
+}

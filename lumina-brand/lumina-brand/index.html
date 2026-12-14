@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINA — Brand Story &amp; Philosophy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .brand-hero {
+      position: relative;
+      min-height: 92vh;
+      padding: 126px 0 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 48% 35%, rgba(210, 235, 240, 0.56), transparent 70%),
+        radial-gradient(ellipse 65% 55% at 78% 70%, rgba(214, 230, 210, 0.44), transparent 68%),
+        var(--bg-ivory);
+    }
+
+    .brand-hero-center {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 44px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Crisp High-Visibility Navbar Emblem */
+    .nav-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(210, 235, 240, 0.72));
+      border: 1px solid rgba(110, 174, 192, 0.35);
+      box-shadow: 0 4px 12px rgba(72, 118, 128, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Merged 3-Slide Brand Story Carousel */
+    .brand-slider-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .slider-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(110, 174, 192, 0.42);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      color: #2A5B66;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(72, 118, 128, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      background: #fff;
+      border-color: var(--aqua-deep);
+      transform: scale(1.06);
+    }
+
+    .slider-viewport {
+      flex: 1;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand-slide {
+      min-width: 100%;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .slide-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 54px;
+      margin-top: 14px;
+    }
+
+    .slide-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(110, 174, 192, 0.32);
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .slide-dot.active {
+      width: 26px;
+      background: linear-gradient(90deg, #6EAEC0, #81C8BA, #9DC199);
+    }
+
+    .slide-counter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .keyword-chip {
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #2A5B66;
+      background: rgba(210, 235, 240, 0.56);
+      border: 1px solid rgba(110, 174, 192, 0.25);
+    }
+
+    /* Official Logo Card (Right) */
+    .logo-showcase-card {
+      background: rgba(251, 250, 247, 0.8);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-frame {
+      width: min(320px, 100%);
+      aspect-ratio: 1 / 0.88;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #F6F1E9;
+      box-shadow: inset 0 0 0 1px rgba(110, 174, 192, 0.16), 0 14px 32px rgba(72, 118, 128, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+
+    .brand-hero-wordmark {
+      margin-top: 34px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-top: 1px solid rgba(110, 174, 192, 0.22);
+      padding-top: 22px;
+    }
+
+    .brand-giant-serif {
+      font-family: var(--font-display);
+      font-size: clamp(3.8rem, 11vw, 8.5rem);
+      font-weight: 500;
+      line-height: 0.85;
+      letter-spacing: 0.08em;
+      background: linear-gradient(95deg, #6EA7BE 0%, #6BBBAE 52%, #94B78E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0;
+    }
+
+    /* Bottom New Product Bridge */
+    .new-bridge-card {
+      max-width: 980px;
+      margin: -34px auto 0;
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bridge-thumb {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      box-shadow: 0 16px 38px rgba(72, 118, 128, 0.16);
+    }
+
+    .bridge-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .new-bridge-card:hover .bridge-thumb img {
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 960px) {
+      .brand-hero-center,
+      .new-bridge-card {
+        grid-template-columns: 1fr;
+      }
+      .slide-meta-bar {
+        padding: 0 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Glass Navigation -->
+  <div class="nav-wrap">
+    <nav class="floating-nav" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-logo-badge">
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navDropCrisp" x1="6" y1="3" x2="30" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6CBBD0" />
+                <stop offset="55%" stop-color="#57B5A4" />
+                <stop offset="100%" stop-color="#84B580" />
+              </linearGradient>
+            </defs>
+            <path d="M18 3C18 3 8 15 8 22.2C8 27.9 12.5 32.5 18 32.5C23.5 32.5 28 27.9 28 22.2C28 15 18 3 18 3Z" fill="url(#navDropCrisp)" />
+            <path d="M27.2 14.2C20.2 14.2 15.2 19.3 15.2 26.4C21.6 26.4 27.2 21 27.2 14.2Z" fill="#7AC8A8" fill-opacity="0.92" />
+            <path d="M16 28C18.5 23.5 22 19.5 26 16" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>LUMINA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Brand Story</a></li>
+        <li><a href="#new-cushion">New Arrival</a></li>
+        <li><a href="cushion.html">New Cushion</a></li>
+      </ul>
+
+      <a href="cushion.html" class="nav-cta">
+        <span>신제품 바로가기</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- =======================================================================
+       HERO: Brand Story 3-Slide Deck + Official Logo
+       ======================================================================= -->
+  <header class="brand-hero caustic-stage">
+    <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="soft" aria-hidden="true"></canvas>
+
+    <div class="container brand-hero-center">
+      <div class="reveal">
+        <span class="eyebrow">PAGE 01 · BRAND INTRODUCTION</span>
+        <h1 class="editorial-h2-kr" style="font-size: clamp(1.95rem, 3.5vw, 2.95rem); margin-bottom: 8px;">
+          투명하게 빛나는 본연의 아름다움,<br />
+          클린 뷰티 브랜드 <span style="font-family: var(--font-display); font-weight: 600;">LUMINA</span>
+        </h1>
+
+        <!-- Merged Interactive 3-Slide Carousel (< / > buttons) -->
+        <div class="brand-slider-shell" role="region" aria-label="LUMINA 브랜드 스토리 슬라이드">
+          <button type="button" class="slider-arrow" id="slidePrev" aria-label="이전 브랜드 설명">
+            ‹
+          </button>
+
+          <div class="slider-viewport">
+            <div class="slider-track" id="brandSliderTrack">
+              <!-- Slide 1: Brand Origin & Concept -->
+              <article class="brand-slide">
+                <div>
+                  <span class="guide-badge">01 · BRAND ORIGIN · LUMEN</span>
+                  <h2 class="guide-title">빛을 뜻하는 라틴어 ‘Lumen’에서 시작된 이름</h2>
+                  <p class="guide-desc">
+                    LUMINA는 빛을 뜻하는 라틴어 <strong>Lumen</strong>에서 영감을 받아,
+                    피부 본연이 가진 맑은 빛을 투명하게 밝혀주는 화장품을 만듭니다.
+                    인위적인 가림이 아닌 이슬처럼 맑고 청아한 자연스러움을 지향합니다.
+                  </p>
+                </div>
+                <div class="keyword-chips">
+                  <span class="keyword-chip">#청아</span>
+                  <span class="keyword-chip">#투명</span>
+                  <span class="keyword-chip">#이슬</span>
+                  <span class="keyword-chip">#자연스러움</span>
+                  <span class="keyword-chip">#본연의 아름다움</span>
+                </div>
+              </article>
+
+              <!-- Slide 2: Merged Philosophy -->
+              <article class="brand-slide">
+                <div>
+                  <span class="guide-badge">02 · BRAND PHILOSOPHY</span>
+                  <h2 class="guide-title">New philosophy of luminous care — 기만 없는 투명함</h2>
+                  <p class="guide-desc">
+                    소비자에게 어떠한 기만도 없이 <strong>투명하고 깨끗하게 다가가겠다는 착한 기업</strong>의 철학을 담았습니다.
+                    숨겨진 내용물이나 과장된 연출 대신, 피부에 닿는 포뮬러부터 용기 내부와 남은 잔량까지 정직하게 보여줍니다.
+                  </p>
+                </div>
+                <div class="keyword-chips">
+                  <span class="keyword-chip">정직한 설계</span>
+                  <span class="keyword-chip">투명한 정보 공개</span>
+                  <span class="keyword-chip">맑은 수분 결광</span>
+                </div>
+              </article>
+
+              <!-- Slide 3: Merged Brand Manifesto -->
+              <article class="brand-slide">
+                <div>
+                  <span class="guide-badge">03 · BRAND MANIFESTO · 고객과의 약속</span>
+                  <h2 class="guide-title">깨끗한 사용감, 책임 있는 리필 구조</h2>
+                  <p class="guide-desc">
+                    외부 공기를 차단하는 위생적인 에어리스 구조로 마지막 한 방울까지 깨끗하게 사용하고,
+                    투명 리필 케이스와 눈금으로 교체 시기를 직관적으로 알려 불필요한 낭비와 플라스틱 폐기물을 줄입니다.
+                  </p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                  <span style="font-size: 0.82rem; color: var(--ink-muted);">투명 리필 에어리스 쿠션 자세히 보기</span>
+                  <a href="cushion.html" class="pill-btn pill-btn-primary" style="padding: 9px 18px; font-size: 0.84rem;">
+                    쿠션 소개 페이지로 →
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button type="button" class="slider-arrow" id="slideNext" aria-label="다음 브랜드 설명">
+            ›
+          </button>
+        </div>
+
+        <div class="slide-meta-bar">
+          <div class="slide-dots" role="tablist" aria-label="슬라이드 선택">
+            <button type="button" class="slide-dot active" data-slide="0" aria-label="1번 슬라이드"></button>
+            <button type="button" class="slide-dot" data-slide="1" aria-label="2번 슬라이드"></button>
+            <button type="button" class="slide-dot" data-slide="2" aria-label="3번 슬라이드"></button>
+          </div>
+          <span class="slide-counter" id="slideCounter">01 / 03</span>
+        </div>
+      </div>
+
+      <!-- Brand Logo Feature Card -->
+      <div class="logo-showcase-card shimmer-card reveal">
+        <div class="prism-glint" style="top: 22px; right: 26px;"></div>
+        <div class="logo-frame">
+          <img src="assets/lumina-logo.jpg" alt="LUMINA 브랜드 공식 로고" />
+        </div>
+        <div style="margin-top: 20px;">
+          <span class="guide-badge" style="margin-bottom: 6px;">BRAND SYMBOL · LUMEN</span>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">
+            투명한 <strong>이슬(청아·투명)</strong>과 어우러진 <strong>잎사귀(자연스러움)</strong> 심볼.<br />
+            글라시얼 아쿠아 · 민트 · 세이지 컬러로 맑은 브랜드 정체성을 표현합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container brand-hero-wordmark">
+      <p class="brand-giant-serif" aria-hidden="true">LUMINA</p>
+      <div style="text-align: right; max-width: 340px;">
+        <span style="display: block; font-size: 0.76rem; letter-spacing: 0.14em; color: var(--aqua-deep); font-weight: 600;">
+          CLEAN · TRANSPARENT · LUMINOUS
+        </span>
+        <span style="font-size: 0.88rem; color: var(--ink-muted);">
+          좌우 화살표(‹ ›)를 눌러 브랜드 스토리 · 철학 · 약속을 순서대로 확인해 보세요.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       BOTTOM: Giant "new" Watermark & New Cushion Page Bridge
+       ======================================================================= -->
+  <section id="new-cushion" class="watermark-section caustic-stage">
+    <canvas class="caustic-canvas caustic-overlay-soft" data-caustic-mode="soft" aria-hidden="true"></canvas>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <p class="giant-watermark" aria-hidden="true">new</p>
+
+      <div class="new-bridge-card shimmer-card reveal">
+        <a href="cushion.html" class="bridge-thumb" aria-label="신제품 루미나 쿠션 쇼케이스 보기">
+          <img src="assets/lumina-cushion.jpg" alt="LUMINA 신제품 투명 에어리스 쿠션" />
+          <div class="prism-glint" style="top: 18px; left: 26px;"></div>
+        </a>
+
+        <div>
+          <span class="guide-badge">NEW ARRIVAL · DEBUT PRODUCT</span>
+          <h2 class="editorial-h2-kr" style="margin-bottom: 12px;">
+            잔량이 보이는 투명 리필,<br />
+            LUMINA 에어리스 쿠션
+          </h2>
+          <p class="lead-copy" style="font-size: 0.95rem; margin-bottom: 22px;">
+            측면 버튼식 에어리스 펌핑과 <strong>100% ~ EMPTY</strong> 잔량 눈금이 적용된 투명 리필 카트리지로
+            마지막까지 깨끗하고 투명하게 사용하는 LUMINA의 첫 번째 신제품을 만나보세요.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a href="cushion.html" class="pill-btn pill-btn-primary">
+              <span>신제품 바로가기 (쿠션 쇼케이스)</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="nav-brand" style="font-size: 1.1rem;">
+        <span>LUMINA</span>
+      </div>
+      <div class="footer-note">
+        Page 01 · Brand Story — <a href="cushion.html" style="text-decoration: underline; color: var(--aqua-deep);">신제품 쿠션 쇼케이스로 이동 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="caustics.js"></script>
+  <script>
+    (function () {
+      const track = document.getElementById('brandSliderTrack');
+      const prevBtn = document.getElementById('slidePrev');
+      const nextBtn = document.getElementById('slideNext');
+      const dots = document.querySelectorAll('.slide-dot');
+      const counter = document.getElementById('slideCounter');
+      const total = dots.length;
+      let current = 0;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        counter.textContent = `0${current + 1} / 0${total}`;
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goTo(Number(dot.dataset.slide)));
+      });
+    })();
+  </script>
+</body>
+</html>
